@@ -1,6 +1,6 @@
 class Solution:
     def convert(self, s: str, numRows: int) -> str:
-        if numsRows==1 or numRows>=len(s):
+        if numRows==1 or numRows>=len(s):
             return s
         rows=[""]*numRows
         currentrow=0
@@ -13,6 +13,9 @@ class Solution:
             elif currentrow==numRows-1:
                 direction = -1
                 
-                currentrow+=direction
+            currentrow+=direction
 
         return "".join(rows)
+    
+c=Solution()
+print(c.convert("PAYPALISHIRING",3))
