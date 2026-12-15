@@ -1,24 +1,17 @@
-class containerWithMostWater {
+class Solution {
     public int maxArea(int[] height) {
-        if (height.length<2){
-            return 0;
+        
+        int maxarea=0,left=0,right=height.length-1;
+        while(left<right){
+            int area=Math.min(height[left],height[right])*(right-left);
+            maxarea=Math.max(maxarea,area);
+            if(height[left]<height[right]){
+                left++;
+            }else{
+                right--;
+            }
         }
-        int max=0,index=0;
-        for(int i=0;i<height.length;i++){
-            if (height[i]>max){
-                max=height[i];
-                index=i+1;
-            }
-
-        } 
-        int maxarea=0;
-        for(int i=0;i<height.length;i++){
-            int area=(max-(max-height[i]))*((i+1)-index);
-            if(area>maxarea){
-                maxarea=area;
-            }
-
-        } 
+        
         return maxarea;
     }
 }
